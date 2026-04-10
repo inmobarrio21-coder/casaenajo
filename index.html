@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Exclusiva | Gaetan - Barrio Mar, 8 H</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fucsia: #dd116f;
+            --crema: #fdfaf6;
+            --oscuro: #1a1a1a;
+            --texto: #4a4a4a;
+            --blanco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--texto);
+            background-color: var(--blanco);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--oscuro);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            height: 90vh;
+            /* Se actualiza la URL por una imagen de un salón acogedor y luminoso */
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blanco);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--blanco);
+            animation: fadeInDown 1s ease;
+            line-height: 1.2;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.4);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+        }
+
+        .btn-main {
+            background-color: var(--fucsia);
+            color: var(--blanco);
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(221, 17, 111, 0.3);
+        }
+
+        /* --- DETALLES PROPIEDAD --- */
+        .property-details {
+            padding: 80px 0;
+            background-color: var(--crema);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .map-aerial {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 5px solid var(--blanco);
+        }
+
+        .map-aerial img {
+            width: 100%;
+            display: block;
+        }
+
+        .details-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--fucsia);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--fucsia);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* --- MAPA COMPETITIVO --- */
+        .competitive-map {
+            padding: 80px 0;
+        }
+
+        .valuation-box {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .val-card {
+            flex: 1;
+            min-width: 250px;
+            padding: 30px;
+            background: var(--crema);
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 4px solid #eee;
+        }
+
+        .val-card.optimal {
+            border-bottom-color: var(--fucsia);
+            transform: scale(1.05);
+            background: white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .val-card h4 { font-size: 0.9rem; color: var(--texto); margin-bottom: 10px; }
+        .val-card .price { font-size: 2rem; font-weight: 700; color: var(--oscuro); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            background: white;
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th { background-color: var(--oscuro); color: white; }
+
+        /* --- ROADMAP --- */
+        .roadmap {
+            padding: 80px 0;
+            background-color: var(--oscuro);
+            color: white;
+        }
+
+        .roadmap h2 { color: white; text-align: center; margin-bottom: 50px; }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .step {
+            position: relative;
+            flex: 1;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--fucsia);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-weight: bold;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* --- MARKETING INVISIBLE --- */
+        .invisible-marketing {
+            padding: 100px 0;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            padding: 40px;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--fucsia);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .details-grid, .service-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .timeline { flex-direction: column; gap: 40px; }
+            .timeline::before { display: none; }
+            .val-card.optimal { transform: none; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="container hero-content">
+            <h1>Gaetan, así vamos a vender tu casa por el precio óptimo de mercado</h1>
+            <p>Estrategia personalizada para tu chalet en Barrio Mar, Polanco. Un hogar cálido a pocos minutos de la costa cantábrica.</p>
+            <a href="#contacto" class="btn-main">Descubrir mi estrategia</a>
+        </div>
+    </header>
+
+    <!-- DETALLES PROPIEDAD -->
+    <section class="property-details">
+        <div class="container">
+            <div class="details-grid">
+                <div class="map-aerial">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80" alt="Vista aérea de la propiedad" onerror="this.src='https://via.placeholder.com/600x400?text=Vista+A%C3%A9rea+Barrio+Mar+8H'">
+                    <div style="padding: 15px; background: white; text-align: center; font-size: 0.8rem; color: #888;">
+                        Imagen satelital: Barrio Mar, 8 H, Polanco, Cantabria
+                    </div>
+                </div>
+                <div class="details-text">
+                    <span class="tag">Exclusividad</span>
+                    <h2>A un paso de las playas de Miengo</h2>
+                    <p>Ubicada en una de las zonas más tranquilas y demandadas, tu vivienda del 2007 combina solidez constructiva con un estado impecable que no requiere reforma.</p>
+                    <ul class="feature-list">
+                        <li>Chalet Independiente de 116m²</li>
+                        <li>Parcela Privada de 200m²</li>
+                        <li>Garaje Integrado</li>
+                        <li>Construcción de 2007</li>
+                        <li>Listo para entrar a vivir (Sin reformas)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAPA COMPETITIVO -->
+    <section class="competitive-map">
+        <div class="container">
+            <h2 style="text-align: center;">Análisis de Mercado Real</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Entender el entorno es la clave para fijar un precio que atraiga compradores premium sin perder valor.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Propiedad en la Zona</th>
+                        <th>Estado</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Chalet Referencia A</td>
+                        <td>A Reformar</td>
+                        <td>340.000€</td>
+                    </tr>
+                    <tr>
+                        <td>Chalet Referencia B</td>
+                        <td>Buen Estado</td>
+                        <td>350.000€</td>
+                    </tr>
+                    <tr>
+                        <td>Chalet Referencia C</td>
+                        <td>Reformado</td>
+                        <td>355.000€</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="valuation-box">
+                <div class="val-card">
+                    <h4>Mínimo sugerido</h4>
+                    <div class="price">276.000€</div>
+                </div>
+                <div class="val-card optimal">
+                    <h4>Valoración Óptima</h4>
+                    <div class="price" style="color: var(--fucsia);">290.000€</div>
+                    <p style="font-size: 0.8rem; margin-top: 10px;">Punto dulce para venta rápida</p>
+                </div>
+                <div class="val-card">
+                    <h4>Máximo alcanzable</h4>
+                    <div class="price">305.000€</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROADMAP DE VENTA -->
+    <section class="roadmap">
+        <div class="container">
+            <h2>Tu Hoja de Ruta al Éxito</h2>
+            <div class="timeline">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Valoración</h3>
+                    <p>Ajuste fino según mercado actual.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Papeleo</h3>
+                    <p>Auditoría legal y técnica total.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Marketing Premium</h3>
+                    <p>Reportaje profesional y máxima difusión en portales.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Lanzamiento</h3>
+                    <p>Exposición máxima segmentada.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Cierre</h3>
+                    <p>Negociación y firma notarial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARKETING INVISIBLE -->
+    <section class="invisible-marketing">
+        <div class="container">
+            <h2 style="text-align: center;">Marketing Invisible: Lo que nadie ve, pero todos notan</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3 style="color: var(--fucsia); margin-bottom: 15px;">Red Afilia</h3>
+                    <p>Tu casa no solo la vendo yo. La vendemos todos los profesionales de Cantabria sincronizados, pero con un solo interlocutor para ti: Yo.</p>
+                </div>
+                <div class="service-card">
+                    <h3 style="color: var(--fucsia); margin-bottom: 15px;">Filtro de Solvencia</h3>
+                    <p>No perdemos el tiempo con curiosos. Solo abrimos tu puerta a compradores con capacidad financiera real verificada previamente.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <p style="margin-bottom: 20px; font-weight: 600;">¿Hablamos de tu futuro hogar, Gaetan?</p>
+                <a href="mailto:tuemail@ejemplo.com" class="btn-main">Agendar Consultoría Gratuita</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Real Estate Luxury Cantabria | Propuesta creada especialmente para Gaetan</p>
+        </div>
+    </footer>
+
+</body>
+</html>
